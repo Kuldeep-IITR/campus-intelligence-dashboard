@@ -1,0 +1,16 @@
+{
+  "name": "campusiq",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CampusIQ — Unified Campus Intelligence Dashboard with an AI assistant over independent MCP servers",
+  "scripts": {
+    "install:all": "npm --prefix mcp-servers/library install && npm --prefix mcp-servers/cafeteria install && npm --prefix mcp-servers/events install && npm --prefix mcp-servers/academics install && npm --prefix frontend install",
+    "dev": "concurrently -k -n library,cafeteria,events,academics,web -c blue,yellow,magenta,green,cyan \"npm --prefix mcp-servers/library run dev\" \"npm --prefix mcp-servers/cafeteria run dev\" \"npm --prefix mcp-servers/events run dev\" \"npm --prefix mcp-servers/academics run dev\" \"npm --prefix frontend run dev\"",
+    "dev:servers": "concurrently -k -n library,cafeteria,events,academics -c blue,yellow,magenta,green \"npm --prefix mcp-servers/library run dev\" \"npm --prefix mcp-servers/cafeteria run dev\" \"npm --prefix mcp-servers/events run dev\" \"npm --prefix mcp-servers/academics run dev\"",
+    "build": "npm --prefix mcp-servers/library run build && npm --prefix mcp-servers/cafeteria run build && npm --prefix mcp-servers/events run build && npm --prefix mcp-servers/academics run build && npm --prefix frontend run build",
+    "test:mcp": "node scripts/mcp-smoke-test.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

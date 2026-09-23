@@ -1,0 +1,27 @@
+{
+  "mess": "Central Mess (Hostel Block)",
+  "mealTimings": {
+    "breakfast": { "start": "07:30", "end": "09:30" },
+    "lunch":     { "start": "12:00", "end": "14:00" },
+    "snacks":    { "start": "16:30", "end": "18:00" },
+    "dinner":    { "start": "19:30", "end": "21:30" }
+  },
+  "weekly": {
+    "Monday":    { "breakfast": ["Aloo Paratha", "Curd", "Cornflakes", "Tea/Coffee"], "lunch": ["Rajma", "Jeera Rice", "Roti", "Salad", "Boondi Raita"], "snacks": ["Samosa", "Tea"], "dinner": ["Paneer Butter Masala", "Roti", "Rice", "Dal Tadka", "Gulab Jamun"] },
+    "Tuesday":   { "breakfast": ["Idli", "Sambar", "Coconut Chutney", "Tea/Coffee"], "lunch": ["Chole", "Bhature", "Rice", "Salad"], "snacks": ["Bread Pakora", "Tea"], "dinner": ["Egg Curry / Kadhai Paneer", "Roti", "Rice", "Dal Fry"] },
+    "Wednesday": { "breakfast": ["Poha", "Jalebi", "Banana", "Tea/Coffee"], "lunch": ["Kadhi Pakora", "Rice", "Roti", "Aloo Gobi"], "snacks": ["Maggi", "Tea"], "dinner": ["Chicken Curry / Malai Kofta", "Roti", "Rice", "Dal Makhani", "Ice Cream"] },
+    "Thursday":  { "breakfast": ["Upma", "Chutney", "Boiled Egg", "Tea/Coffee"], "lunch": ["Dal Tadka", "Bhindi Masala", "Rice", "Roti", "Salad"], "snacks": ["Vada Pav", "Tea"], "dinner": ["Veg Biryani", "Raita", "Papad", "Kheer"] },
+    "Friday":    { "breakfast": ["Chole Kulche", "Cornflakes", "Tea/Coffee"], "lunch": ["Sambar", "Rice", "Roti", "Cabbage Poriyal", "Rasam"], "snacks": ["Pav Bhaji", "Tea"], "dinner": ["Fish Curry / Shahi Paneer", "Roti", "Rice", "Dal", "Fruit Custard"] },
+    "Saturday":  { "breakfast": ["Masala Dosa", "Sambar", "Chutney", "Tea/Coffee"], "lunch": ["Pulao", "Mix Veg", "Roti", "Curd"], "snacks": ["Chowmein", "Tea"], "dinner": ["Pizza Night", "Garlic Bread", "Soup", "Brownie"] },
+    "Sunday":    { "breakfast": ["Puri Sabzi", "Halwa", "Tea/Coffee"], "lunch": ["Chicken Biryani / Paneer Biryani", "Raita", "Salad"], "snacks": ["Sandwich", "Tea"], "dinner": ["Khichdi", "Chokha", "Papad", "Curd"] }
+  },
+  "dietaryTags": {
+    "Egg Curry / Kadhai Paneer": ["egg", "veg-option"],
+    "Chicken Curry / Malai Kofta": ["non-veg", "veg-option"],
+    "Fish Curry / Shahi Paneer": ["non-veg", "veg-option"],
+    "Chicken Biryani / Paneer Biryani": ["non-veg", "veg-option"],
+    "Boiled Egg": ["egg"],
+    "Khichdi": ["jain-friendly", "light"],
+    "Curd": ["dairy"], "Paneer Butter Masala": ["dairy", "veg"], "Kheer": ["dairy", "dessert"]
+  }
+}

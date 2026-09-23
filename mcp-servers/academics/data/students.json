@@ -1,0 +1,4 @@
+{
+  "23116048": { "name": "Kuldeep", "program": "B.Tech ECE", "semester": 7, "courses": ["ECN-212", "ECN-203", "CSN-201", "MAN-201", "HSN-001"], "attendance": { "ECN-212": 82, "ECN-203": 71, "CSN-201": 90, "MAN-201": 68, "HSN-001": 95 } },
+  "23116032": { "name": "Parijat", "program": "B.Tech CSE", "semester": 7, "courses": ["CSN-201", "CSN-232", "CSN-261", "MAN-201"], "attendance": { "CSN-201": 88, "CSN-232": 76, "CSN-261": 92, "MAN-201": 80 } }
+}

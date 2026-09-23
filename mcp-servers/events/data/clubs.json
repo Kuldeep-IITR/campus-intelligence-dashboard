@@ -1,0 +1,10 @@
+[
+  { "id": "CLB-01", "name": "MARS", "fullName": "Mobile Application & Robotics Society", "domain": "Tech", "contact": "mars@campus.edu", "meets": "Wednesdays 18:00, Robotics Lab" },
+  { "id": "CLB-02", "name": "Cognizance", "fullName": "Annual Technical Festival Team", "domain": "Tech", "contact": "cognizance@campus.edu", "meets": "Announced on notice board" },
+  { "id": "CLB-03", "name": "Dramatics Society", "fullName": "Dramatics Society", "domain": "Cultural", "contact": "drama@campus.edu", "meets": "Fridays 19:00, SAC" },
+  { "id": "CLB-04", "name": "Photography Club", "fullName": "Photography Club", "domain": "Cultural", "contact": "photo@campus.edu", "meets": "Sundays 16:00, SAC" },
+  { "id": "CLB-05", "name": "E-Cell", "fullName": "Entrepreneurship Cell", "domain": "Business", "contact": "ecell@campus.edu", "meets": "Tuesdays 18:00, Incubation Centre" },
+  { "id": "CLB-06", "name": "InfoSec Club", "fullName": "Information Security Club", "domain": "Tech", "contact": "infosec@campus.edu", "meets": "Thursdays 20:00, online" },
+  { "id": "CLB-07", "name": "NSS", "fullName": "National Service Scheme", "domain": "Social", "contact": "nss@campus.edu", "meets": "Saturdays 09:00" },
+  { "id": "CLB-08", "name": "Sports Council", "fullName": "Students' Sports Council", "domain": "Sports", "contact": "sports@campus.edu", "meets": "Sports Complex office" }
+]

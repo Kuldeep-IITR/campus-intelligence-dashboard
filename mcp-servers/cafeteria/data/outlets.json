@@ -1,0 +1,7 @@
+[
+  { "id": "OUT-01", "name": "Nescafé Kiosk", "location": "Near Main Building", "hours": "08:00–23:00", "specialities": ["Cold Coffee", "Maggi", "Sandwiches"], "avgPrice": 60, "acceptsUPI": true },
+  { "id": "OUT-02", "name": "Night Canteen", "location": "Hostel Block C", "hours": "21:00–03:00", "specialities": ["Paratha", "Omelette", "Chai"], "avgPrice": 50, "acceptsUPI": true },
+  { "id": "OUT-03", "name": "Juice Corner", "location": "Sports Complex", "hours": "10:00–20:00", "specialities": ["Fresh Juice", "Shakes", "Fruit Bowl"], "avgPrice": 70, "acceptsUPI": true },
+  { "id": "OUT-04", "name": "Amul Parlour", "location": "Shopping Centre", "hours": "09:00–22:00", "specialities": ["Ice Cream", "Milkshake", "Pizza"], "avgPrice": 90, "acceptsUPI": false },
+  { "id": "OUT-05", "name": "South Indian Corner", "location": "Academic Block Canteen", "hours": "07:30–20:00", "specialities": ["Dosa", "Idli", "Filter Coffee"], "avgPrice": 55, "acceptsUPI": true }
+]

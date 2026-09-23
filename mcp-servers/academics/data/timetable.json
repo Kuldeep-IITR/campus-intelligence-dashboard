@@ -1,0 +1,9 @@
+{
+  "Monday":    [ { "slot": "09:00–10:00", "course": "CSN-201", "room": "LHC-101" }, { "slot": "10:00–11:00", "course": "ECN-212", "room": "EC-201" }, { "slot": "11:00–12:00", "course": "MAN-201", "room": "LHC-301" }, { "slot": "14:00–17:00", "course": "ECN-212", "room": "DSP Lab", "type": "lab" } ],
+  "Tuesday":   [ { "slot": "09:00–10:00", "course": "ECN-203", "room": "EC-202" }, { "slot": "10:00–11:00", "course": "CSN-232", "room": "LHC-102" }, { "slot": "11:00–12:00", "course": "CSN-261", "room": "LHC-201" }, { "slot": "15:00–16:00", "course": "HSN-001", "room": "HS-101" } ],
+  "Wednesday": [ { "slot": "09:00–10:00", "course": "CSN-201", "room": "LHC-101" }, { "slot": "10:00–11:00", "course": "ECN-212", "room": "EC-201" }, { "slot": "11:00–12:00", "course": "MAN-201", "room": "LHC-301" }, { "slot": "14:00–17:00", "course": "CSN-201", "room": "CS Lab 2", "type": "lab" } ],
+  "Thursday":  [ { "slot": "09:00–10:00", "course": "ECN-203", "room": "EC-202" }, { "slot": "10:00–11:00", "course": "CSN-232", "room": "LHC-102" }, { "slot": "11:00–12:00", "course": "CSN-261", "room": "LHC-201" }, { "slot": "14:00–17:00", "course": "CSN-261", "room": "CS Lab 1", "type": "lab" } ],
+  "Friday":    [ { "slot": "09:00–10:00", "course": "CSN-201", "room": "LHC-101" }, { "slot": "10:00–11:00", "course": "ECN-212", "room": "EC-201" }, { "slot": "11:00–12:00", "course": "MAN-201", "room": "LHC-301" }, { "slot": "12:00–13:00", "course": "ECN-203", "room": "EC-202" } ],
+  "Saturday":  [],
+  "Sunday":    []
+}

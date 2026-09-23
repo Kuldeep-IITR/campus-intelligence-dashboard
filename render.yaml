@@ -1,0 +1,36 @@
+# Render Blueprint — deploys the four MCP servers as independent web services.
+# In the Render dashboard: New + → Blueprint → pick this repo. Each service gets
+# its own URL, e.g. https://campusiq-library-mcp.onrender.com
+services:
+  - type: web
+    name: campusiq-library-mcp
+    runtime: node
+    rootDir: mcp-servers/library
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    plan: free
+    healthCheckPath: /health
+  - type: web
+    name: campusiq-cafeteria-mcp
+    runtime: node
+    rootDir: mcp-servers/cafeteria
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    plan: free
+    healthCheckPath: /health
+  - type: web
+    name: campusiq-events-mcp
+    runtime: node
+    rootDir: mcp-servers/events
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    plan: free
+    healthCheckPath: /health
+  - type: web
+    name: campusiq-academics-mcp
+    runtime: node
+    rootDir: mcp-servers/academics
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    plan: free
+    healthCheckPath: /health

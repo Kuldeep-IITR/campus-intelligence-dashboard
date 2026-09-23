@@ -1,0 +1,9 @@
+{
+  "23116048": [
+    { "bookId": "LIB-002", "issuedDaysAgo": 11, "dueInDays": 3 },
+    { "bookId": "LIB-013", "issuedDaysAgo": 15, "dueInDays": -1 }
+  ],
+  "23116032": [
+    { "bookId": "LIB-005", "issuedDaysAgo": 7, "dueInDays": 7 }
+  ]
+}

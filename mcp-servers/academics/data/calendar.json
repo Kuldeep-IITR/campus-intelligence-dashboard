@@ -1,0 +1,9 @@
+[
+  { "title": "Mid-Term Examinations", "daysFromNow": 1, "durationDays": 14, "type": "exam" },
+  { "title": "Last date to drop a course", "daysFromNow": 4, "durationDays": 1, "type": "deadline" },
+  { "title": "Cognizance Tech Fest (academic holiday)", "daysFromNow": 4, "durationDays": 3, "type": "holiday" },
+  { "title": "Mid-Term break", "daysFromNow": 16, "durationDays": 5, "type": "holiday" },
+  { "title": "Registration for next semester opens", "daysFromNow": 25, "durationDays": 7, "type": "deadline" },
+  { "title": "End-Term Examinations", "daysFromNow": 62, "durationDays": 14, "type": "exam" },
+  { "title": "Semester ends / Winter vacation begins", "daysFromNow": 77, "durationDays": 1, "type": "milestone" }
+]

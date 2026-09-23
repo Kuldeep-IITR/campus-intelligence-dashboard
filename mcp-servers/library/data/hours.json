@@ -1,0 +1,16 @@
+{
+  "name": "Central Library",
+  "location": "Academic Block, Ground Floor",
+  "contact": "library@campus.edu · +91-1332-285xxx",
+  "weekly": [
+    { "day": "Monday",    "open": "08:00", "close": "23:00" },
+    { "day": "Tuesday",   "open": "08:00", "close": "23:00" },
+    { "day": "Wednesday", "open": "08:00", "close": "23:00" },
+    { "day": "Thursday",  "open": "08:00", "close": "23:00" },
+    { "day": "Friday",    "open": "08:00", "close": "23:00" },
+    { "day": "Saturday",  "open": "09:00", "close": "21:00" },
+    { "day": "Sunday",    "open": "10:00", "close": "18:00" }
+  ],
+  "readingRoom24x7": true,
+  "notes": "Issue/return counter closes 30 minutes before the library closes. The reading room is open 24x7 during exam weeks."
+}
