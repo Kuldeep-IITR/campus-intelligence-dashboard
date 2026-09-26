@@ -30,7 +30,7 @@ export type AgentEvent =
 const MAX_STEPS = 6;
 const SEP = "__";
 // First model is preferred; the rest are fallbacks for 429/404 on free-tier keys.
-const MODELS = (process.env.GEMINI_MODEL ?? "gemini-2.5-flash,gemini-2.5-flash-lite,gemini-2.0-flash").split(",").map((m) => m.trim());
+const MODELS = (process.env.GEMINI_MODEL ?? "gemini-2.5-flash,gemini-2.5-flash-lite,gemini-flash-latest").split(",").map((m) => m.trim());
 
 function systemPrompt(student: StudentContext, unavailable: ServerId[]) {
   const today = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
@@ -101,7 +101,12 @@ export async function* runAgent(messages: ChatMessage[], student: StudentContext
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
         const retryable = /429|RESOURCE_EXHAUSTED|404|not found|503|overloaded/i.test(msg);
-        if (retryable && modelIdx < MODELS.length - 1) { modelIdx++; yield { type: "status", message: `Switching to ${MODELS[modelIdx]}…` }; continue; }
+        if (retryable && modelIdx < MODELS.length - 1) {
+          console.warn(`[agent] ${MODELS[modelIdx]} failed (${msg.slice(0, 160)}) — falling back to ${MODELS[modelIdx + 1]}`);
+          modelIdx++;
+          yield { type: "status", message: `Switching to ${MODELS[modelIdx]}…` };
+          continue;
+        }
         yield { type: "error", message: `AI request failed: ${msg}` };
         return;
       }

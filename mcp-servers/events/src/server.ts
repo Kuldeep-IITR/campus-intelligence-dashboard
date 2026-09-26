@@ -54,9 +54,10 @@ export function createEventsServer(): McpServer {
     "list_upcoming_events",
     {
       title: "Upcoming events",
-      description: "List upcoming campus events sorted by date. Filter by category (workshop, fest, competition, talk, sports, cultural, social), by club, or by a window of days ahead (default 14).",
+      description:
+        "List upcoming campus events sorted by date. Omit 'category' to get events of ALL categories in one call — only pass it when the user asks for one specific kind. Can also filter by club or by a window of days ahead (default 14).",
       inputSchema: {
-        category: z.enum(CATEGORIES).optional(),
+        category: z.enum(CATEGORIES).optional().describe("Optional. Leave unset for all categories."),
         club: z.string().optional().describe("Organising club/society name, e.g. 'MARS'"),
         days_ahead: z.number().int().min(0).max(60).optional().describe("Only events within N days from today (default 14)"),
         featured_only: z.boolean().optional(),

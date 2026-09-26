@@ -56,20 +56,20 @@ const presentBook = (b: Book) => ({
   expectedReturn: b.availableCopies === 0 && b.nextDueInDays !== undefined ? isoDate(b.nextDueInDays) : null,
 });
 
-/** Simple relevance scoring: exact title > tag > subject/author > fuzzy word hit. */
+/** Relevance scoring: exact title > tag/author/subject > partial word match. */
 const scoreBook = (b: Book, q: string): number => {
+  if (b.title.toLowerCase().includes(q)) return 100;
+  if (b.tags.includes(q)) return 70;
+  if (b.author.toLowerCase().includes(q) || b.subject.toLowerCase().includes(q)) return 60;
+
+  // Fall back to word matching, but require most of the query to land. Without this
+  // a query like "operating system concepts" drags in "Database System Concepts".
   const words = q.split(/\s+/).filter((w) => w.length > 2);
-  let score = 0;
-  if (b.title.toLowerCase().includes(q)) score += 10;
-  if (b.tags.some((t) => t === q)) score += 8;
-  if (b.author.toLowerCase().includes(q)) score += 6;
-  if (b.subject.toLowerCase().includes(q)) score += 5;
-  if (b.tags.some((t) => t.includes(q))) score += 4;
-  for (const w of words) {
-    if (b.title.toLowerCase().includes(w)) score += 2;
-    if (b.tags.some((t) => t.includes(w))) score += 1;
-  }
-  return score;
+  if (words.length === 0) return 0;
+  const hay = `${b.title} ${b.author} ${b.subject} ${b.tags.join(" ")}`.toLowerCase();
+  const hits = words.filter((w) => hay.includes(w)).length;
+  if (hits / words.length < 0.6) return 0;
+  return hits * 10;
 };
 
 /** Every tool returns text (for the LLM) + structuredContent (for the UI). */
@@ -98,18 +98,26 @@ export function createLibraryServer(): McpServer {
     },
     async ({ query, available_only, limit }) => {
       const q = query.trim().toLowerCase();
-      let matches = books
+      const found = books
         .map((b) => ({ b, s: scoreBook(b, q) }))
         .filter((x) => x.s > 0)
         .sort((a, b) => b.s - a.s)
         .map((x) => x.b);
-      if (available_only) matches = matches.filter((b) => b.availableCopies > 0);
-      const sliced = matches.slice(0, limit ?? 8);
+      const matches = available_only ? found.filter((b) => b.availableCopies > 0) : found;
+      // A title that exists but is fully issued must never look like "not in the catalogue",
+      // so anything the availability filter removed is reported separately with its due date.
+      const issued = available_only ? found.filter((b) => b.availableCopies === 0) : [];
+
+      let hint: string | undefined;
+      if (found.length === 0) hint = "No matches. Try a broader keyword or the subject name (e.g. 'Computer Science').";
+      else if (issued.length > 0) hint = `${issued.length} matching title(s) are in the catalogue but fully issued — see checkedOut for expected return dates.`;
+
       return result({
         query,
         total: matches.length,
-        books: sliced.map(presentBook),
-        hint: matches.length === 0 ? "No matches. Try a broader keyword or the subject name (e.g. 'Computer Science')." : undefined,
+        books: matches.slice(0, limit ?? 8).map(presentBook),
+        checkedOut: issued.length > 0 ? issued.slice(0, 5).map(presentBook) : undefined,
+        hint,
       });
     },
   );

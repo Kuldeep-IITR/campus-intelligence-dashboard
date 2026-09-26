@@ -218,13 +218,15 @@ You can also point any MCP-compatible host at a server, e.g. in Claude Desktop /
 | Key | Value |
 |---|---|
 | `GEMINI_API_KEY` | your key |
-| `GEMINI_MODEL` | `gemini-2.5-flash,gemini-2.5-flash-lite,gemini-2.0-flash` |
+| `GEMINI_MODEL` | `gemini-2.5-flash,gemini-2.5-flash-lite,gemini-flash-latest` |
 | `LIBRARY_MCP_URL` | `https://campusiq-library-mcp.onrender.com` |
 | `CAFETERIA_MCP_URL` | `https://campusiq-cafeteria-mcp.onrender.com` |
 | `EVENTS_MCP_URL` | `https://campusiq-events-mcp.onrender.com` |
 | `ACADEMICS_MCP_URL` | `https://campusiq-academics-mcp.onrender.com` |
 
 3. Deploy. Only the server needs the MCP URLs and the API key — nothing sensitive is shipped to the browser.
+
+> **Free-tier rate limits.** `gemini-2.5-flash` has a low requests-per-minute cap on a free key. When it returns `429`, the agent automatically falls back down the `GEMINI_MODEL` list and the answer still comes back — you'll see a brief "Switching to …" line in the chat and a `[agent] … falling back to …` line in the server log. Nothing is broken; it's the fallback doing its job.
 
 ## 11. Sample queries
 
